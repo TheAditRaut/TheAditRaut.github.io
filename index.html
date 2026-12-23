@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adit Avanish Raut | Robotics and autonomous systems</title>
+<meta name="description" content="Portfolio of Adit Avanish Raut, M.S. Robotics and Autonomous Systems student at Arizona State University. Digital twins, robotics simulation and intelligent automation.">
+<meta property="og:title" content="Adit Avanish Raut">
+<meta property="og:description" content="Digital twins, robotics simulation and intelligent automation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://theaditraut.github.io/">
+<link rel="canonical" href="https://theaditraut.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffc429'/%3E%3Cpath d='M8 27V16l9-8 7 7v5' fill='none' stroke='%235a0f2b' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to content</a>
+
+<header class="hero" id="top">
+  <nav aria-label="Main">
+    <a class="name" href="#top">Adit Raut</a>
+    <div>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+  <div class="intro">
+    <h1>Adit Avanish Raut</h1>
+    <p>I build digital twins, robot simulations and automation systems, and I’m studying for an M.S. in Robotics and Autonomous Systems (AI) at Arizona State University.</p>
+    <p class="actions">
+      <a class="btn" href="#work">See my work</a>
+      <a class="btn line" href="mailto:aditraut5@gmail.com">Email me</a>
+    </p>
+  </div>
+  <div class="stage">
+    <svg id="scene" viewBox="0 0 1440 720" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Animated robot arm picking coloured boxes off a conveyor and stacking them by colour on a mobile robot"></svg>
+    <div class="panel">
+      <span id="joints" aria-hidden="true">Drag the gripper to take control</span>
+      <button id="toggle" type="button">Pause</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="work">
+  <h2>Featured work</h2>
+  <article class="project">
+    <svg id="vision" viewBox="0 0 560 400" role="img" aria-label="Three virtual cameras looking at objects on a pallet, each object outlined by a detection box"></svg>
+    <div>
+      <h3>Palletizing digital twin in Isaac Sim</h3>
+      <p>For a warehousing customer, I built a 6-DOF robot and its warehouse from scratch in NVIDIA Isaac Sim. Synthetic data trained the vision system to stack objects by color, shape and size.</p>
+      <dl>
+        <div><dt><small>up to</small> 50%</dt><dd>reduction in palletization and sorting delays</dd></div>
+        <div><dt>97%</dt><dd>identification accuracy from a YOLOv4 model trained on synthetic images</dd></div>
+      </dl>
+      <p class="tools">Isaac Sim, Omniverse Replicator, YOLOv4</p>
+    </div>
+  </article>
+  <article class="project flip">
+    <svg id="lidar" viewBox="0 0 560 400" role="img" aria-label="Top view of a mobile robot scanning warehouse shelves with range sensor rays"></svg>
+    <div>
+      <h3>Autonomous navigation for an unsupported AMR</h3>
+      <p>The Quicktron M5X has no native support in Isaac Sim. I made an operable model of it for a U.S.-based warehousing project, with a ROS 2 bridge, sensors for analysis in RViz and forklift physics descriptions.</p>
+      <p>The work also produced a repeatable workflow for bringing other unsupported robots into Isaac Sim.</p>
+      <p class="tools">Isaac Sim, ROS 2, RViz</p>
+    </div>
+  </article>
+  <a class="more" href="https://github.com/TheAditRaut/MAE-598-Final-Project-">
+    <span><strong>MAE 598 final project</strong> Current MATLAB-based coursework</span>
+    <span class="go">View on GitHub</span>
+  </a>
+</section>
+
+<section class="band paper" id="publication">
+  <div>
+    <p>Published on IEEE Xplore</p>
+    <h2>Manipulation and Training of Robotic Arm using NVIDIA Omniverse</h2>
+  </div>
+  <div>
+    <p>Covers training and manipulation of a 6-DOF MyCobot 280 in Isaac Sim, using RMPFlow and synthetic data.</p>
+    <a class="btn" href="https://ieeexplore.ieee.org/document/11781313">Read the paper</a>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <h2>Experience</h2>
+  <article class="job">
+    <p>Sep 2025 – Jun 2026 <span>Pune, India</span></p>
+    <div><h3>Systems Engineer</h3><p class="org">Tata Consultancy Services</p>
+    <p>Worked in the Application Development Division on full-stack development and modular system architecture using the .NET framework.</p></div>
+  </article>
+  <article class="job">
+    <p>Jan 2025 – Jul 2025 <span>Pune, India</span></p>
+    <div><h3>Omniverse Intern</h3><p class="org">Quest Global</p>
+    <ul>
+      <li>Built a factory-automation digital twin in Isaac Sim with a robotic arm and AI perception, reducing palletization errors by 50%.</li>
+      <li>Created synthetic computer-vision datasets with Omniverse Replicator and three virtual cameras, then trained the YOLOv4 model on them.</li>
+      <li>Evaluated RMPFlow, CuRobo and ROS 2 MoveIt for motion planning, documenting trade-offs in planning latency and setup complexity.</li>
+    </ul></div>
+  </article>
+  <article class="job">
+    <p>Jun 2024 – Jul 2024 <span>Pune, India</span></p>
+    <div><h3>Research and Development Intern</h3><p class="org">Forbes Marshall</p>
+    <p>Developed a mechanical proof of concept for measuring steam dryness fraction by integrating volumetric and pressure sensors.</p></div>
+  </article>
+</section>
+
+<section class="band tint" id="skills">
+  <h2>Skills</h2>
+  <div class="cols">
+    <div><h3>Simulation</h3><p>NVIDIA Isaac Sim, NVIDIA Omniverse, Omniverse Replicator, Gazebo, MATLAB/Simulink</p></div>
+    <div><h3>Robotics</h3><p>ROS 2, autonomous navigation, motion planning, sensor integration, computer vision, synthetic data</p></div>
+    <div><h3>Software</h3><p>Python, C, C++, .NET, SQL, Linux, Windows</p></div>
+    <div><h3>Working with teams</h3><p>Technical documentation, cross-functional coordination, project organization</p></div>
+  </div>
+</section>
+
+<section class="band split">
+  <div>
+    <h2>Education</h2>
+    <h3>Arizona State University</h3>
+    <p>M.S. in Robotics and Autonomous Systems (AI), expected 2028</p>
+    <h3>Manipal Institute of Technology, MAHE</h3>
+    <p>B.Tech. in Mechatronics, May 2025</p>
+  </div>
+  <div>
+    <h2>Leadership</h2>
+    <h3>Core Member, Revels 2024</h3>
+    <p>Led a 20-member team for MIT Manipal’s flagship festival, managing public relations, social media and cross-department coordination.</p>
+    <h3>E-Powertrain Member, MotoManipal</h3>
+    <p>Designed low-voltage circuitry for electric motorbikes, connecting headlight arrays to the ECU and BMS.</p>
+  </div>
+</section>
+</main>
+
+<footer class="band" id="contact">
+  <h2>Get in touch</h2>
+  <a class="mail" href="mailto:aditraut5@gmail.com">aditraut5@gmail.com</a>
+  <p class="foot">
+    <a href="https://www.linkedin.com/in/aditraut">LinkedIn</a>
+    <a href="https://github.com/TheAditRaut">GitHub</a>
+    <span>U.S. citizen authorized to work in the United States</span>
+  </p>
+</footer>
+<script src="scene.js"></script>
+</body>
+</html>
