@@ -197,4 +197,16 @@ $('lidar').innerHTML = `<rect width="560" height="400" fill="var(--hero)"/>
   <g fill="var(--blue)">${hits}</g>
   ${rect(RX - 44, RY - 30, 88, 60, 'pale-d', 'rx="12"')}${rect(RX - 44, RY - 30, 88, 53, 'pale', 'rx="12"')}
   ${rect(RX - 30, RY - 20, 46, 34, 'maroon', 'rx="4"')}${rect(RX + 32, RY - 14, 7, 24, 'blue', 'rx="3"')}`;
+
+/* ---------- Project 3: relay swarm ---------- */
+const bot = (x, y, a, c, load) => `<g transform="translate(${x} ${y}) rotate(${a})"><circle r="19" fill="var(--${c})"/><path d="M9-8L18 0 9 8z" fill="#fff"/>${load ? '<rect x="-11" y="-10" width="20" height="20" rx="2" fill="#ffc429" stroke="#fff" stroke-width="2"/>' : ''}</g>`;
+const crates = (x, y, n) => Array.from({length: n}, (_, i) => `<rect x="${x + i % 3 * 23}" y="${y - Math.floor(i / 3) * 23}" width="20" height="20" rx="2" fill="#d98b00"/>`).join('');
+$('swarm').innerHTML = `<rect width="560" height="400" fill="light-dark(#fff0c4,#2b0e19)"/>
+  <g fill="light-dark(#ffd873,#5a1a31)"><rect x="24" y="52" width="132" height="150" rx="10"/><rect x="206" y="52" width="172" height="150" rx="10"/><rect x="404" y="218" width="132" height="150" rx="10"/></g>
+  <g fill="none" stroke-width="4" stroke-dasharray="3 11" stroke-linecap="round"><path d="M104 92C160 62 190 66 258 92" stroke="var(--maroon)"/><path d="M330 150C392 156 440 190 462 268" stroke="var(--blue)"/></g>
+  <g font-size="21" font-weight="600" fill="var(--ink)"><text x="24" y="38">Pickup</text><text x="206" y="38">Relay hub</text><text x="536" y="204" text-anchor="end">Depot</text></g>
+  ${crates(40, 168, 5)}${crates(222, 168, 4)}${crates(448, 334, 8)}
+  ${bot(66, 92, 0, 'maroon', 0)}${bot(120, 86, -20, 'maroon', 1)}${bot(186, 72, 4, 'maroon', 1)}${bot(258, 92, 24, 'maroon', 1)}${bot(180, 236, 200, 'maroon', 0)}
+  ${bot(330, 150, 4, 'blue', 1)}${bot(340, 96, 90, 'blue', 0)}${bot(404, 170, 32, 'blue', 1)}${bot(462, 262, 76, 'blue', 1)}${bot(368, 268, 205, 'blue', 0)}
+  ${bot(120, 328, -90, 'far-bot', 0)}${bot(186, 328, -90, 'far-bot', 0)}`;
 }

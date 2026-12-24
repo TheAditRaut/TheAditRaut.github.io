@@ -52,9 +52,9 @@ Created a digital twin of a 6-DOF robot from scratch in Isaac Sim, including the
 
 Created an operable Isaac Sim model of the Quicktron M5X, an AMR not natively supported in the platform, for a U.S.-based warehousing project. Integrated a ROS 2 bridge, sensors for RViz analysis, forklift physics descriptions, and a workflow for bringing unsupported robots into Isaac Sim.
 
-### MAE 598 Final Project
+### A Self-Organizing Robot Swarm (MAE 598 Final Project)
 
-Current MATLAB-based coursework project. Visit the [project repository](https://github.com/TheAditRaut/MAE-598-Final-Project-) for the latest work.
+Built a decentralized controller in MATLAB for a 12-robot, two-stage warehouse relay on the Georgia Tech Robotarium simulator. Robots choose their own tasks using response thresholds, adapting to demand surges, a depot slowdown, and robot failures. See the [project page with a live simulation](https://theaditraut.github.io/mae-598.html) or the [source repository](https://github.com/TheAditRaut/MAE-598-Final-Project-).
 
 ## Publication
 

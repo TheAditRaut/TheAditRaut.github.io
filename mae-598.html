@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Self-organizing robot swarm | Adit Avanish Raut</title>
+<meta name="description" content="MAE 598 final project by Adit Avanish Raut: twelve robots divide warehouse relay work among themselves, without a central controller assigning tasks. Includes a live simulation.">
+<meta property="og:title" content="A robot swarm that divides its own work">
+<meta property="og:description" content="Twelve robots, two transport stages and no central controller assigning tasks. Watch it run.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://theaditraut.github.io/mae-598.html">
+<link rel="canonical" href="https://theaditraut.github.io/mae-598.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffc429'/%3E%3Cpath d='M8 27V16l9-8 7 7v5' fill='none' stroke='%235a0f2b' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="mae-598.css">
+</head>
+<body>
+<a class="skip" href="#rule">Skip to content</a>
+<header class="top">
+  <nav aria-label="Main">
+    <a class="name" href="index.html">Adit Raut</a>
+    <div><a href="index.html#work">All work</a><a href="index.html#contact">Contact</a></div>
+  </nav>
+  <div class="lead">
+    <div class="about">
+      <h1>A robot swarm that divides its own work</h1>
+      <p>Twelve robots move packages through a two-stage warehouse relay. No central controller assigns the tasks: after each delivery, a robot decides for itself which stage needs it more.</p>
+      <p class="actions">
+        <a class="btn" href="https://youtu.be/ILIz_-yTmIk">Watch the video</a>
+        <a class="btn line" href="https://github.com/TheAditRaut/MAE-598-Final-Project-">View the code</a>
+      </p>
+      <p class="course">Final project for MAE 598 at Arizona State University, taught by Prof. Spring Berman. Built in MATLAB on the Georgia Tech Robotarium simulator.</p>
+    </div>
+    <div class="demo">
+      <svg id="arena" viewBox="0 -8 960 616" role="img" aria-label="Top view of twelve robots carrying packages from the pickup zone to the relay hub, and from the relay hub to the depot"></svg>
+      <div class="counts">
+        <div><b id="nA">0</b><span><i class="a"></i>Pickup to relay</span></div>
+        <div><b id="nB">0</b><span><i class="b"></i>Relay to depot</span></div>
+        <div><b id="nI">12</b><span><i class="i"></i>Resting</span></div>
+        <div><b id="nD">0</b><span><i class="p"></i>Delivered</span></div>
+      </div>
+      <div class="phases" id="phases"></div>
+      <svg id="chart" viewBox="0 0 400 12.6" preserveAspectRatio="none" role="img" aria-label="Number of robots on each stage over the 400 second run"></svg>
+      <div class="controls">
+        <button id="play" type="button">Pause</button>
+        <button id="again" type="button">Restart</button>
+        <label>Strategy <select id="mode"><option value="threshold">Response threshold</option><option value="static">Fixed 50/50 split</option><option value="greedy">Longest queue first</option></select></label>
+        <label>Speed <select id="speed"><option>1×</option><option selected>5×</option><option>15×</option></select></label>
+      </div>
+      <p class="note">A browser version of the MATLAB controller. Robot motion is simplified and package arrivals differ, so its totals won’t match the Robotarium run reported below.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band rule" id="rule">
+  <div>
+    <h2>One rule, borrowed from ants</h2>
+    <p>Each robot looks at how many packages are waiting at a stage and how many robots already serve it. The more work there is per robot, the likelier it is to join.</p>
+    <p>As robots join, the pull weakens, so the group stops growing by itself. Finishing a job also lowers a robot’s threshold for that stage and raises it for the other. Robots become mild specialists but can still switch.</p>
+    <p class="formula"><span>x = q / (n + 1)</span><span>P = x² / (x² + θ²)</span></p>
+  </div>
+  <div class="try">
+    <output id="prob" for="sq sn st"></output>
+    <svg id="curve" viewBox="0 0 480 210" aria-hidden="true"></svg>
+    <label for="sq">Packages waiting, q <b id="vq"></b></label><input id="sq" type="range" min="0" max="12" value="6">
+    <label for="sn">Robots already there, n <b id="vn"></b></label><input id="sn" type="range" min="0" max="11" value="2">
+    <label for="st">Robot’s threshold, θ <b id="vt"></b></label><input id="st" type="range" min="0.5" max="3" step="0.1" value="1.5">
+  </div>
+</section>
+
+<section class="band tint">
+  <h2>Four phases designed to upset the balance</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Time</th><th>What changes</th><th>Packages per second</th><th>Depot unloading</th></tr></thead>
+    <tbody>
+      <tr><td>0–100 s</td><td>Baseline</td><td>0.06</td><td>1.5 s</td></tr>
+      <tr><td>100–200 s</td><td>Demand rises</td><td>0.10</td><td>1.5 s</td></tr>
+      <tr><td>200–300 s</td><td>Depot slows down</td><td>0.11</td><td>15 s</td></tr>
+      <tr><td>300–400 s</td><td>Two robots fail</td><td>0.07</td><td>15 s</td></tr>
+    </tbody>
+  </table></div>
+  <div class="balance">
+    <h3>What the ideal split looks like</h3>
+    <div><p>Throughput is limited by the slower stage. The best fixed split therefore matches the two rates, which means putting robots on each stage in proportion to how long its cycle takes. When the depot slows, a 50/50 split is no longer ideal.</p>
+    <p class="formula"><span>n<sub>A</sub> / n<sub>B</sub> = T<sub>A</sub> / T<sub>B</sub></span></p></div>
+  </div>
+</section>
+
+<section class="band">
+  <h2>What the Robotarium run showed</h2>
+  <div class="figures">
+    <div><b>18</b><p>packages delivered in one 400-second run</p></div>
+    <div><b>0–6</b><p>packages waiting in either queue, as read from the plots</p></div>
+    <div><b>7 to 1</b><p>robots on the depot stage against the pickup stage at the end, with two robots out of service</p></div>
+  </div>
+  <div class="split">
+    <div>
+      <h3>Robots followed the work</h3>
+      <p>The depot stage emptied when the relay queue ran dry, and drew more robots once unloading slowed. After the two failures, the remaining robots kept redistributing.</p>
+    </div>
+    <div>
+      <h3>What it doesn’t show yet</h3>
+      <p>This is a single run of the threshold strategy. The code also includes the fixed split and longest-queue strategies, but they haven’t been compared on matched runs, so I don’t claim this one is faster.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band blue">
+  <h2>Inside the controller</h2>
+  <div class="cols three">
+    <div><h3>Navigation</h3><p>A potential field pulls each robot to its assigned slot at up to 0.10 m/s. A Lyapunov analysis shows it converges to a fixed target, before the safety layer changes any commands.</p></div>
+    <div><h3>Safety</h3><p>Unicycle barrier certificates adjust the velocity commands to keep robots apart and inside the 3.2 × 2.0 m arena.</p></div>
+    <div><h3>Task cycle</h3><p>A state machine takes each robot through resting, loading, carrying and unloading. Free robots reconsider once a second, and timeouts release robots that wait or travel too long.</p></div>
+  </div>
+</section>
+
+<section class="band">
+  <h2>Next steps</h2>
+  <ul class="next">
+    <li>Compare all three strategies using the same random seeds.</li>
+    <li>Add a minimum time on each stage, so robots don’t all switch at once.</li>
+    <li>Recruit ahead of demand by estimating the package arrival rate.</li>
+    <li>Tune the response thresholds with reinforcement learning.</li>
+  </ul>
+  <a class="more" href="https://github.com/TheAditRaut/MAE-598-Final-Project-"><span><strong>Full write-up and MATLAB source</strong> Includes the derivations, setup steps and references</span><span class="go">View on GitHub</span></a>
+</section>
+</main>
+
+<footer class="band">
+  <h2>Get in touch</h2>
+  <a class="mail" href="mailto:aditraut5@gmail.com">aditraut5@gmail.com</a>
+  <p class="foot"><a href="https://www.linkedin.com/in/aditraut">LinkedIn</a><a href="https://github.com/TheAditRaut">GitHub</a><a href="index.html">Back to portfolio</a></p>
+</footer>
+<script src="relay-sim.js"></script>
+<script src="mae-598.js"></script>
+</body>
+</html>

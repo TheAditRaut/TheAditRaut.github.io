@@ -16,6 +16,7 @@
   --blue-d:light-dark(#15459c,#2f62ba);
   --pale:light-dark(#fff,#f6e6d8);
   --pale-d:light-dark(#e2d8d0,#cdb5a8);
+  --far-bot:light-dark(#a58c94,#a3838d);
   --steel:light-dark(#4d0b24,#1f040f);
 }
 *{box-sizing:border-box;min-width:0}
@@ -50,10 +51,11 @@ h1{font-size:clamp(50px,5.4vw,84px);line-height:.98;max-width:7em}
 #grip{cursor:grab;touch-action:none}
 #grip:active{cursor:grabbing}
 .panel{position:absolute;right:max(5vw,20px,calc((100vw - 1240px)/2));bottom:14px;display:flex;align-items:center;gap:16px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;color:light-dark(#35071a,#ffd25c)}
-button{font:inherit;color:var(--hero);background:var(--hero-ink);border:0;border-radius:6px;min-height:44px;min-width:78px;padding:0 16px;cursor:pointer}
+button{font:inherit;font-weight:600;color:var(--hero);background:var(--hero-ink);border:0;border-radius:6px;min-height:44px;min-width:78px;padding:0 16px;cursor:pointer}
 
 .project{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,76px);align-items:center;margin-bottom:clamp(44px,6vw,88px)}
 .project>svg{width:100%;border-radius:10px;display:block}
+.project:last-child{margin-bottom:0}
 .flip>svg{order:2}
 .project h3{font-size:clamp(28px,2.7vw,37px);line-height:1.08;margin-bottom:16px}
 dl{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}
@@ -61,6 +63,7 @@ dt{font:700 60px/1 "Barlow Semi Condensed",sans-serif;color:light-dark(#7a1538,#
 dt small{font-size:24px}
 dd{margin:6px 0 0;font-size:16px;line-height:1.4}
 .tools{color:var(--soft);font-size:16px;font-weight:500}
+.solid{background:var(--maroon-d);border-color:var(--maroon-d);color:#fff}
 .more{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:24px 0;border-block:1px solid var(--rule);text-decoration:none}
 .more strong{font-weight:600;margin-right:12px}
 .go{font-weight:600;text-decoration:underline}
