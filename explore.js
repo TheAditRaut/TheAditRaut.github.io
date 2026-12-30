@@ -6,8 +6,8 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const pick = a => a[Math.floor(Math.random() * a.length)];
 
 /* ---------- Synthetic image generator (domain randomization) ---------- */
-const PAINT = [['yellow', '#ffc429'], ['white', '#fff'], ['pink', '#e8577f'], ['maroon', '#7a1538'], ['orange', '#f07f34']];
-const ROOMS = [['bright', '#1f5fd0', '#15459c', .2], ['dim', '#15346e', '#0e2450', .1], ['cool', '#237f90', '#185c69', .22]];
+const PAINT = [['gold', '#f0c14b'], ['white', '#fff'], ['silver', '#a6a6a6'], ['bronze', '#a8702c'], ['copper', '#d08a5e']];
+const ROOMS = [['bright', '#3a362e', '#25221d', .2], ['dim', '#1a1916', '#0e0d0c', .1], ['warm', '#65501f', '#46360f', .2]];
 const SHAPES = {
   Cube: (x, w, h, c) => `<rect x="${x}" y="${324 - h}" width="${w}" height="${h}" fill="${c}"/><rect x="${x + w * .76}" y="${324 - h}" width="${w * .24}" height="${h}" opacity=".2"/>`,
   Cylinder: (x, w, h, c) => {
@@ -34,9 +34,9 @@ const randomScene = () => {
   return {room: pick(ROOMS), tilt: [-32, 0, 32].map(a => a + rand(-9, 9)), items};
 };
 const camera = (x, y, a, glow) => `<g transform="translate(${x} ${y}) rotate(${a.toFixed(1)})"><path d="M0 14L-74 250H74z" fill="#fff" opacity="${glow}"/>
-  <rect x="-24" y="-20" width="48" height="30" rx="5" fill="#fff"/><rect x="6" y="-20" width="18" height="30" rx="5" fill="#d9d5d8"/><rect x="-11" y="10" width="22" height="9" fill="#35101d"/></g>`;
+  <rect x="-24" y="-20" width="48" height="30" rx="5" fill="#fff"/><rect x="6" y="-20" width="18" height="30" rx="5" fill="#d9d5d8"/><rect x="-11" y="10" width="22" height="9" fill="#141414"/></g>`;
 const label = o => { const x = o.x - 6, y = 324 - o.h - 6; return `<rect x="${x}" y="${y}" width="${o.w + 12}" height="${o.h + 9}" fill="none" stroke="#fff" stroke-width="3"/>
-  <rect x="${x - 1.5}" y="${y - 24}" width="${o.kind.length * 8.4 + 13}" height="24" fill="#fff"/><text x="${x + 5}" y="${y - 7}" font-size="17" font-weight="600" fill="#35101d">${o.kind}</text>`; };
+  <rect x="${x - 1.5}" y="${y - 24}" width="${o.kind.length * 8.4 + 13}" height="24" fill="#fff"/><text x="${x + 5}" y="${y - 7}" font-size="17" font-weight="600" fill="#141414">${o.kind}</text>`; };
 const drawScene = () => {
   const [, wall, floor, glow] = scene.room;
   $('vision').innerHTML = `<rect width="560" height="400" fill="${wall}"/><rect y="336" width="560" height="64" fill="${floor}"/>`
@@ -90,11 +90,11 @@ const plan = (x, y, gx, gy) => {
 const amr = {x: 285, y: 205, a: 0, path: []}, seen = new Map();
 const svg = $('lidar');
 const mark = (x, y, w, h, fill, rx = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}"/>`;
-svg.innerHTML = `<rect width="560" height="400" fill="var(--hero)"/><path id="rays" stroke="var(--maroon)" stroke-width="1.2" opacity=".45"/>`
+svg.innerHTML = `<rect width="560" height="400" fill="var(--hero)"/><path id="rays" stroke="var(--beam)" stroke-width="1.2" opacity=".45"/>`
   + SHELVES.map(([x, y, w, h]) => mark(x, y, w, h, 'var(--steel)') + Array.from({length: Math.floor((w - 8) / 34)}, (_, i) => mark(x + 7 + i * 34, y + 8, 28, 30, (i + x / 10) % 3 ? 'var(--mid)' : 'var(--pale-d)')).join('')).join('')
-  + `<path id="hits" stroke="var(--blue)" stroke-width="7" stroke-linecap="round"/><path id="route" fill="none" stroke="var(--maroon)" stroke-width="5" stroke-dasharray="1 11" stroke-linecap="round"/>
-  <g id="goal" visibility="hidden" fill="none" stroke="var(--maroon)" stroke-width="5"><circle r="14"/><circle r="3"/></g>
-  <g id="amr-bot">${mark(-27, -19, 54, 40, 'var(--pale-d)', 9)}${mark(-27, -20, 54, 36, 'var(--pale)', 9)}${mark(-18, -12, 27, 21, 'var(--maroon)', 3)}${mark(18, -9, 5, 15, 'var(--blue)', 2)}</g>`;
+  + `<path id="hits" stroke="var(--hit)" stroke-width="7" stroke-linecap="round"/><path id="route" fill="none" stroke="var(--prime)" stroke-width="5" stroke-dasharray="1 11" stroke-linecap="round"/>
+  <g id="goal" visibility="hidden" fill="none" stroke="var(--prime)" stroke-width="5"><circle r="14"/><circle r="3"/></g>
+  <g id="amr-bot">${mark(-27, -19, 54, 40, 'var(--pale-d)', 9)}${mark(-27, -20, 54, 36, 'var(--pale)', 9)}${mark(-18, -12, 27, 21, 'var(--prime)', 3)}${mark(18, -9, 5, 15, 'var(--second)', 2)}</g>`;
 
 const scan = () => {
   let rays = '';

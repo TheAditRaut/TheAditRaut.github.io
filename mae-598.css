@@ -1,12 +1,6 @@
-:root{
-  --ground:light-dark(#fff6dc,#260612);
-  --zone:light-dark(#ffe39a,#5a1a31);
-  --pkg:light-dark(#d98b00,#ffc429);
-  --rest:light-dark(#a58c94,#a3838d);
-}
 .top{background:var(--hero);color:var(--hero-ink)}
 .top nav .name{display:block}
-.lead{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);padding:18px max(5vw,20px,calc((100vw - 1240px)/2)) 44px}
+.lead{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);padding:18px max(5vw,20px,calc((100vw - 1240px)/2)) 92px}
 .about{padding-top:clamp(0px,3vw,40px)}
 .about h1{font-size:clamp(42px,4.8vw,68px);line-height:1}
 .about p{font-size:19px;line-height:1.45;font-weight:500;margin:20px 0}
@@ -14,11 +8,11 @@
 #arena{display:block;width:100%;border-radius:10px;background:var(--ground)}
 #arena text{font:600 25px Barlow,sans-serif;fill:var(--ink)}
 .counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 16px}
-.counts b{display:block;font:700 38px/1 "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.counts b{display:block;font:700 38px/1 var(--title);font-variant-numeric:tabular-nums}
 .counts span{display:block;font-size:15px;line-height:1.3;font-weight:500;margin-top:4px}
 .counts i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
-.a{background:var(--maroon)}.b{background:var(--blue)}.i{background:var(--rest)}
-.counts .p{background:light-dark(#fff,#ffc429);border-radius:2px;border:2px solid light-dark(#7a1538,#ffc429)}
+.a{background:var(--stage-a)}.b{background:var(--stage-b)}.i{background:var(--rest)}
+.counts .p{background:light-dark(#fff,#f0c14b);border-radius:2px;border:2px solid var(--hero-ink)}
 .phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:15px;line-height:1.25;font-weight:500}
 .phases span{padding:0 6px 6px 0;opacity:.72}
 .phases .on{font-weight:600;opacity:1}
@@ -31,27 +25,27 @@ select{font:500 16px Barlow,sans-serif;min-height:44px;padding:0 10px;border-rad
 .note{font-size:15px;margin:14px 0 0;max-width:none}
 
 .rule{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,90px);align-items:center}
-.formula{display:flex;flex-wrap:wrap;gap:8px 36px;font:600 27px/1.3 "Barlow Semi Condensed",sans-serif;color:light-dark(#7a1538,#ffd25c);margin-top:22px}
+.formula{display:flex;flex-wrap:wrap;gap:8px 36px;font:600 27px/1.3 var(--title);color:var(--gold-text);margin-top:22px}
 .try{background:var(--tint);border-radius:10px;padding:clamp(20px,3vw,34px)}
-.try output{display:block;font:700 34px/1.1 "Barlow Semi Condensed",sans-serif}
+.try output{display:block;font:700 34px/1.1 var(--title)}
 #curve{display:block;width:100%;margin:10px 0 14px}
 #curve text{font:500 17px Barlow,sans-serif;fill:var(--ink)}
 .try label{display:flex;justify-content:space-between;font-weight:500}
-input[type=range]{width:100%;height:44px;margin:0;accent-color:light-dark(#7a1538,#ffd25c);cursor:pointer}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--gold-text);cursor:pointer}
 
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:18px;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid light-dark(#e3c983,#5a2438)}
+th,td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid var(--line)}
 th{font-weight:500;font-size:16px;color:var(--soft)}
 td:first-child{white-space:nowrap}
 td:nth-child(2){font-weight:600}
 .balance{display:grid;grid-template-columns:1fr 2fr;gap:12px 32px;margin-top:52px}
 .balance .formula{margin:0}
 .figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-bottom:48px}
-.figures b{font:700 clamp(58px,8vw,104px)/1 "Barlow Semi Condensed",sans-serif;color:light-dark(#7a1538,#ffd25c);white-space:nowrap}
+.figures b{font:700 clamp(58px,8vw,104px)/1 var(--title);color:var(--gold-text);white-space:nowrap}
 .figures p{margin:8px 0 0;max-width:30ch}
 .split p{margin-bottom:0}
-.blue{background:light-dark(#1f5fd0,#174694);color:#fff}
+.contrast{--own:var(--band);color:var(--band-ink)}
 .three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .next{font-size:19px;margin-bottom:44px}
 
