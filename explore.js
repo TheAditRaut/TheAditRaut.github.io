@@ -17,14 +17,16 @@ const SHAPES = {
   },
   Sphere: (x, w, h, c) => { const r = w / 2; return `<circle cx="${x + r}" cy="${324 - r}" r="${r}" fill="${c}"/><path d="M${x + r * 1.5} ${324 - r * 1.87}A${r} ${r} 0 0 1 ${x + r * .5} ${324 - r * .13}A${r * 1.15} ${r * 1.15} 0 0 0 ${x + r * 1.5} ${324 - r * 1.87}" opacity=".2"/>`; }
 };
+const phone = matchMedia('(max-width:759px)');
 let image = 1, labels = true;
 let scene = {room: ROOMS[0], tilt: [-32, 0, 32], items: [
-  {kind: 'Cube', x: 136, w: 92, h: 92, paint: PAINT[0]}, {kind: 'Cylinder', x: 260, w: 76, h: 88, paint: PAINT[1]}, {kind: 'Sphere', x: 362, w: 70, h: 70, paint: PAINT[2]}]};
+  {kind: 'Cube', x: 136, w: 92, h: 92, paint: PAINT[0]}, {kind: 'Cylinder', x: 260, w: 76, h: 88, paint: PAINT[1]}, {kind: 'Sphere', x: 368, w: 70, h: 70, paint: PAINT[2]}]};
 
 const randomScene = () => {
-  const n = pick([2, 3, 3, 4]);
+  // Fewer, wider objects on phones leave room for readable labels.
+  const n = pick(phone.matches ? [2, 3, 3] : [2, 3, 3, 4]);
   const items = Array.from({length: n}, () => {
-    const kind = pick(Object.keys(SHAPES)), w = Math.round(rand(70, n === 4 ? 71 : 98));
+    const kind = pick(Object.keys(SHAPES)), w = Math.round(rand(phone.matches ? 92 : 70, n === 4 ? 71 : 98));
     return {kind, w, h: kind === 'Sphere' ? w : kind === 'Cube' ? w : Math.round(rand(74, 112)), paint: pick(PAINT)};
   });
   // Share out the spare pallet width as random gaps.
@@ -35,8 +37,8 @@ const randomScene = () => {
 };
 const camera = (x, y, a, glow) => `<g transform="translate(${x} ${y}) rotate(${a.toFixed(1)})"><path d="M0 14L-74 250H74z" fill="#fff" opacity="${glow}"/>
   <rect x="-24" y="-20" width="48" height="30" rx="5" fill="#fff"/><rect x="6" y="-20" width="18" height="30" rx="5" fill="#d9d5d8"/><rect x="-11" y="10" width="22" height="9" fill="#35101d"/></g>`;
-const label = o => { const x = o.x - 6, y = 324 - o.h - 6; return `<rect x="${x}" y="${y}" width="${o.w + 12}" height="${o.h + 9}" fill="none" stroke="#fff" stroke-width="3"/>
-  <rect x="${x - 1.5}" y="${y - 24}" width="${o.kind.length * 8.4 + 13}" height="24" fill="#fff"/><text x="${x + 5}" y="${y - 7}" font-size="17" font-weight="600" fill="#35101d">${o.kind}</text>`; };
+const label = o => { const x = o.x - 6, y = 324 - o.h - 6, k = phone.matches ? 1.35 : 1; return `<rect x="${x}" y="${y}" width="${o.w + 12}" height="${o.h + 9}" fill="none" stroke="#fff" stroke-width="3"/>
+  <rect x="${x - 1.5}" y="${y - 24 * k}" width="${o.kind.length * 8.4 * k + 13}" height="${24 * k}" fill="#fff"/><text x="${x + 5}" y="${y - 7 * k}" font-size="${17 * k}" font-weight="600" fill="#35101d">${o.kind}</text>`; };
 const drawScene = () => {
   const [, wall, floor, glow] = scene.room;
   $('vision').innerHTML = `<rect width="560" height="400" fill="${wall}"/><rect y="336" width="560" height="64" fill="${floor}"/>`
@@ -44,6 +46,7 @@ const drawScene = () => {
     + '<g fill="#e2d8d0"><rect x="108" y="324" width="344" height="12"/><rect x="116" y="336" width="36" height="14"/><rect x="262" y="336" width="36" height="14"/><rect x="408" y="336" width="36" height="14"/></g>'
     + scene.items.map(o => SHAPES[o.kind](o.x, o.w, o.h, o.paint[1])).join('') + (labels ? scene.items.map(label).join('') : '');
 };
+phone.addEventListener('change', drawScene);
 $('shoot').onclick = () => {
   scene = randomScene(); image++; drawScene();
   $('shot').textContent = `Image ${image}, ${scene.room[0]} light: ${scene.items.map(o => `${o.paint[0]} ${o.kind.toLowerCase()}`).join(', ')}.`;
@@ -153,7 +156,7 @@ drawBot();
   const X = x => (x + 1.6) * 300, Y = y => (1 - y) * 300, el = $('swarm');
   const zone = (x, y, w, h, a) => `<rect x="${X(x)}" y="${Y(y + h)}" width="${w * 300}" height="${h * 300}" rx="10" ${a}/>`;
   el.innerHTML = '<rect y="-8" width="960" height="616" fill="var(--ground)"/>' + zone(-1.45, 0, .7, .85, 'fill="var(--zone)"') + zone(-.65, 0, 1.3, .85, 'fill="var(--zone)"') + zone(.85, -.85, .6, .8, 'fill="var(--zone)"')
-    + `<g font-size="30" font-weight="600" fill="#fff" text-anchor="middle"><text x="${X(-1.1)}" y="33">Pickup</text><text x="${X(0)}" y="33">Relay hub</text><text x="${X(1.15)}" y="302">Depot</text></g><g id="mini"></g>`;
+    + `<g font-weight="600" fill="#fff" text-anchor="middle"><text x="${X(-1.1)}" y="33">Pickup</text><text x="${X(0)}" y="33">Relay hub</text><text x="${X(1.15)}" y="302">Depot</text></g><g id="mini"></g>`;
   let sim, on = !matchMedia('(prefers-reduced-motion: reduce)').matches, inView = false, busy = false, then = 0, owed = 0;
   const begin = () => { sim = new RelaySim('threshold', 3); while (sim.t < 105) sim.step(); };
   const paint = () => {
@@ -173,7 +176,7 @@ drawBot();
   watch.observe(el); begin(); paint(); name();
 }
 
-/* ---------- Project tabs (all three are simply stacked on small screens) ---------- */
+/* ---------- Project tabs ---------- */
 const tabs = [...document.querySelectorAll('[role=tab]')];
 const openTab = id => {
   const tab = $('tab-' + id); if (!tab) return;

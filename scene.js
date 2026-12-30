@@ -151,6 +151,8 @@ gripEl.onpointerdown = e => {
   gripEl.setPointerCapture(e.pointerId);
   const p = point(e); drag = {x: p.x, y: p.y, yaw: pose.yaw > Math.PI / 2 ? Math.PI : 0}; moved = true; start();
 };
+// touch-action alone doesn't reliably stop the page scrolling under a moving SVG shape.
+gripEl.addEventListener('touchstart', e => e.preventDefault(), {passive: false});
 gripEl.onpointermove = e => { if (drag) { const p = point(e); drag.x = p.x; drag.y = p.y; } };
 gripEl.onpointerup = gripEl.onpointercancel = () => { if (drag) { drag = null; enter(held === null ? 0 : 2); } };
 

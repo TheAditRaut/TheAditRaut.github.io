@@ -1,4 +1,4 @@
-# Adit Avanish Raut
+# Adit Raut
 
 **Robotics and Autonomous Systems graduate student | Digital twins, simulation, and intelligent automation**
 
