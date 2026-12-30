@@ -161,43 +161,6 @@ seen.observe($('scene'));
 for (let i = 0; i < 4; i++) { stacks[queue.shift()]++; queue.push(draw()); }
 paintQueue(); paintStack(); label(); enter(0); paint();
 
-/* ---------- Project 1: synthetic data capture ---------- */
-const cam = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 14L-74 250H74z" fill="var(--pale)" opacity=".16"/>
-  ${rect(-24, -20, 48, 30, 'pale', 'rx="5"')}${rect(6, -20, 18, 30, 'pale-d', 'rx="5"')}${rect(-11, 10, 22, 9, 'steel')}</g>`;
-const tag = (x, y, w, h, s) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#fff" stroke-width="3"/>
-  <rect x="${x - 1.5}" y="${y - 25}" width="${s.length * 8.4 + 14}" height="25" fill="#fff"/><text x="${x + 6}" y="${y - 7}" font-size="17" font-weight="600" fill="#15459c">${s}</text>`;
-$('vision').innerHTML = `<rect width="560" height="400" fill="light-dark(#1f5fd0,#174694)"/><rect y="336" width="560" height="64" fill="light-dark(#15459c,#0f3069)"/>
-  ${cam(96, 62, -32)}${cam(280, 44, 0)}${cam(464, 62, 32)}
-  ${rect(108, 324, 344, 12, 'pale-d')}${[116, 262, 408].map(x => rect(x, 336, 36, 14, 'pale-d')).join('')}
-  <rect x="136" y="232" width="92" height="92" fill="#ffc429"/><rect x="206" y="232" width="22" height="92" fill="#d98b00"/>
-  <path d="M260 244v74a36 10 0 0 0 72 0v-74z" fill="#fff"/><path d="M310 244v82q22-2 22-8v-74z" fill="#d5dcec"/><ellipse cx="296" cy="244" rx="36" ry="10" fill="#eef2fb"/>
-  <circle cx="394" cy="292" r="32" fill="#e8577f"/><path d="M410 264a32 32 0 0 1-36 53 36 36 0 0 0 36-53z" fill="#b52c57"/>
-  ${tag(128, 224, 108, 106, 'Cube')}${tag(252, 226, 88, 108, 'Cylinder')}${tag(354, 252, 80, 78, 'Sphere')}`;
-
-/* ---------- Project 2: range scan, with rays cast against the shelves ---------- */
-const shelves = [[40, 40, 150, 46], [250, 40, 150, 46], [460, 40, 100, 46], [40, 170, 110, 46], [420, 170, 140, 46], [40, 314, 190, 46], [330, 314, 150, 46]];
-const RX = 282, RY = 212;
-let rays = '', hits = '';
-for (let i = 0; i < 120; i++) {
-  const a = i * Math.PI / 60 + .01, c = Math.cos(a), s = Math.sin(a);
-  let d = 600;
-  const near = (v, dir, o, lo, hi, dir2, o2) => { const k = (v - o) / dir; if (k > 0 && k < d) { const q = o2 + dir2 * k; if (q >= lo && q <= hi) { d = k; return true; } } return false; };
-  let hit = false;
-  for (const [x, y, w, h] of shelves) for (const e of [0, 1]) {
-    if (near(x + e * w, c, RX, y, y + h, s, RY)) hit = true;
-    if (near(y + e * h, s, RY, x, x + w, c, RX)) hit = true;
-  }
-  const x = (RX + c * d).toFixed(1), y = (RY + s * d).toFixed(1);
-  rays += `M${RX} ${RY}L${x} ${y}`;
-  if (hit) hits += `<circle cx="${x}" cy="${y}" r="3.6"/>`;
-}
-$('lidar').innerHTML = `<rect width="560" height="400" fill="var(--hero)"/>
-  <path d="${rays}" stroke="var(--maroon)" stroke-width="1.2" opacity=".5"/>
-  ${shelves.map(([x, y, w, h]) => rect(x, y, w, h, 'steel') + Array.from({length: Math.floor((w - 8) / 34)}, (_, i) => rect(x + 7 + i * 34, y + 8, 28, 30, (i + x / 10) % 3 ? 'mid' : 'pale-d')).join('')).join('')}
-  <g fill="var(--blue)">${hits}</g>
-  ${rect(RX - 44, RY - 30, 88, 60, 'pale-d', 'rx="12"')}${rect(RX - 44, RY - 30, 88, 53, 'pale', 'rx="12"')}
-  ${rect(RX - 30, RY - 20, 46, 34, 'maroon', 'rx="4"')}${rect(RX + 32, RY - 14, 7, 24, 'blue', 'rx="3"')}`;
-
 /* ---------- Project 3: relay swarm ---------- */
 const bot = (x, y, a, c, load) => `<g transform="translate(${x} ${y}) rotate(${a})"><circle r="19" fill="var(--${c})"/><path d="M9-8L18 0 9 8z" fill="#fff"/>${load ? '<rect x="-11" y="-10" width="20" height="20" rx="2" fill="#ffc429" stroke="#fff" stroke-width="2"/>' : ''}</g>`;
 const crates = (x, y, n) => Array.from({length: n}, (_, i) => `<rect x="${x + i % 3 * 23}" y="${y - Math.floor(i / 3) * 23}" width="20" height="20" rx="2" fill="#d98b00"/>`).join('');

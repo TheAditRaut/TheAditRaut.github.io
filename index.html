@@ -49,11 +49,13 @@
 <main>
 <section class="band" id="work">
   <h2>Featured work</h2>
-  <article class="project">
-    <svg id="vision" viewBox="0 0 560 400" role="img" aria-label="Three virtual cameras looking at objects on a pallet, each object outlined by a detection box"></svg>
+  <article class="project" id="palletizing">
+    <div class="pic"><svg id="vision" viewBox="0 0 560 400" role="img" aria-label="Three virtual cameras looking at objects on a pallet, each object outlined by a labeled box"></svg>
+      <div class="tryit"><button id="shoot" type="button">New training image</button><button id="tags" class="ghost" type="button" aria-pressed="true">Labels on</button></div>
+      <p id="shot" class="hint" aria-live="polite">Each image gets random objects, positions, colors and lighting. The labels come free, because the simulator knows where everything is.</p></div>
     <div>
       <h3>Palletizing digital twin in Isaac Sim</h3>
-      <p>For a warehousing customer, I built a 6-DOF robot and its warehouse from scratch in NVIDIA Isaac Sim. Synthetic data trained the vision system to stack objects by color, shape and size.</p>
+      <p>For a warehousing customer, I built a 6‑DOF robot and its warehouse from scratch in NVIDIA Isaac Sim. Synthetic data trained the vision system to stack objects by color, shape and size.</p>
       <dl>
         <div><dt><small>up to</small> 50%</dt><dd>reduction in palletization and sorting delays</dd></div>
         <div><dt>97%</dt><dd>identification accuracy from a YOLOv4 model trained on synthetic images</dd></div>
@@ -61,8 +63,10 @@
       <p class="tools">Isaac Sim, Omniverse Replicator, YOLOv4</p>
     </div>
   </article>
-  <article class="project flip">
-    <svg id="lidar" viewBox="0 0 560 400" role="img" aria-label="Top view of a mobile robot scanning warehouse shelves with range sensor rays"></svg>
+  <article class="project flip" id="amr">
+    <div class="pic"><svg id="lidar" viewBox="0 0 560 400" role="img" aria-label="Top view of a mobile robot scanning warehouse shelves with range sensor rays"></svg>
+      <div class="tryit"><button id="send" type="button">Send it somewhere</button><button id="wipe" class="ghost" type="button">Clear scan</button></div>
+      <p id="nav-status" class="hint" aria-live="polite">Pick any spot on the floor. The robot plans a route around the shelves and scans as it drives.</p></div>
     <div>
       <h3>Autonomous navigation for an unsupported AMR</h3>
       <p>The Quicktron M5X has no native support in Isaac Sim. I made an operable model of it for a U.S.-based warehousing project, with a ROS 2 bridge, sensors for analysis in RViz and forklift physics descriptions.</p>
@@ -70,8 +74,8 @@
       <p class="tools">Isaac Sim, ROS 2, RViz</p>
     </div>
   </article>
-  <article class="project">
-    <svg id="swarm" viewBox="0 0 560 400" role="img" aria-label="Twelve robots carrying packages from a pickup zone to a relay hub and on to a depot"></svg>
+  <article class="project" id="swarm-project">
+    <a class="pic" href="mae-598.html" tabindex="-1" aria-hidden="true"><svg id="swarm" viewBox="0 0 560 400" role="img" aria-label="Twelve robots carrying packages from a pickup zone to a relay hub and on to a depot"></svg></a>
     <div>
       <h3>A robot swarm that divides its own work</h3>
       <p>Twelve robots run a two-stage warehouse relay and choose their own tasks, adapting to demand surges, a slow depot and robot failures. It was my final project for MAE 598 at Arizona State University.</p>
@@ -88,19 +92,19 @@
     <h2>Manipulation and Training of Robotic Arm using NVIDIA Omniverse</h2>
   </div>
   <div>
-    <p>Covers training and manipulation of a 6-DOF MyCobot 280 in Isaac Sim, using RMPFlow and synthetic data.</p>
+    <p>Covers training and manipulation of a 6‑DOF MyCobot 280 in Isaac Sim, using RMPFlow and synthetic data.</p>
     <a class="btn" href="https://ieeexplore.ieee.org/document/11781313">Read the paper</a>
   </div>
 </section>
 
 <section class="band" id="experience">
   <h2>Experience</h2>
-  <article class="job">
+  <article class="job" id="tcs">
     <p>Sep 2025 – Jun 2026 <span>Pune, India</span></p>
     <div><h3>Systems Engineer</h3><p class="org">Tata Consultancy Services</p>
     <p>Worked in the Application Development Division on full-stack development and modular system architecture using the .NET framework.</p></div>
   </article>
-  <article class="job">
+  <article class="job" id="quest">
     <p>Jan 2025 – Jul 2025 <span>Pune, India</span></p>
     <div><h3>Omniverse Intern</h3><p class="org">Quest Global</p>
     <ul>
@@ -109,7 +113,7 @@
       <li>Evaluated RMPFlow, CuRobo and ROS 2 MoveIt for motion planning, documenting trade-offs in planning latency and setup complexity.</li>
     </ul></div>
   </article>
-  <article class="job">
+  <article class="job" id="forbes">
     <p>Jun 2024 – Jul 2024 <span>Pune, India</span></p>
     <div><h3>Research and Development Intern</h3><p class="org">Forbes Marshall</p>
     <p>Developed a mechanical proof of concept for measuring steam dryness fraction by integrating volumetric and pressure sensors.</p></div>
@@ -119,11 +123,12 @@
 <section class="band tint" id="skills">
   <h2>Skills</h2>
   <div class="cols">
-    <div><h3>Simulation</h3><p>NVIDIA Isaac Sim, NVIDIA Omniverse, Omniverse Replicator, Gazebo, MATLAB/Simulink</p></div>
-    <div><h3>Robotics</h3><p>ROS 2, autonomous navigation, motion planning, sensor integration, computer vision, synthetic data</p></div>
-    <div><h3>Software</h3><p>Python, C, C++, .NET, SQL, Linux, Windows</p></div>
-    <div><h3>Working with teams</h3><p>Technical documentation, cross-functional coordination, project organization</p></div>
+    <div><h3>Simulation</h3><ul class="skills"><li><button type="button" data-skill="isaac">NVIDIA Isaac Sim</button></li><li>NVIDIA Omniverse</li><li><button type="button" data-skill="replicator">Omniverse Replicator</button></li><li>Gazebo</li><li><button type="button" data-skill="matlab">MATLAB/Simulink</button></li></ul></div>
+    <div><h3>Robotics</h3><ul class="skills"><li><button type="button" data-skill="ros">ROS 2</button></li><li><button type="button" data-skill="nav">Autonomous navigation</button></li><li><button type="button" data-skill="planning">Motion planning</button></li><li><button type="button" data-skill="sensors">Sensor integration</button></li><li><button type="button" data-skill="vision">Computer vision</button></li><li><button type="button" data-skill="replicator2">Synthetic data</button></li></ul></div>
+    <div><h3>Software</h3><ul class="skills"><li>Python</li><li>C</li><li>C++</li><li><button type="button" data-skill="net">.NET</button></li><li>SQL</li><li>Linux</li><li>Windows</li></ul></div>
+    <div><h3>Working with teams</h3><ul class="skills"><li><button type="button" data-skill="docs">Technical documentation</button></li><li><button type="button" data-skill="coord">Cross-functional coordination</button></li><li>Project organization</li></ul></div>
   </div>
+  <div class="proof" id="proof" aria-live="polite"><p>Pick an underlined skill to see where I used it.</p></div>
 </section>
 
 <section class="band split">
@@ -136,7 +141,7 @@
   </div>
   <div>
     <h2>Leadership</h2>
-    <h3>Core Member, Revels 2024</h3>
+    <h3 id="revels">Core Member, Revels 2024</h3>
     <p>Led a 20-member team for MIT Manipal’s flagship festival, managing public relations, social media and cross-department coordination.</p>
     <h3>E-Powertrain Member, MotoManipal</h3>
     <p>Designed low-voltage circuitry for electric motorbikes, connecting headlight arrays to the ECU and BMS.</p>
@@ -154,5 +159,6 @@
   </p>
 </footer>
 <script src="scene.js"></script>
+<script src="explore.js"></script>
 </body>
 </html>
