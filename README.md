@@ -2,7 +2,7 @@
 
 **Robotics and Autonomous Systems graduate student | Digital twins, simulation, and intelligent automation**
 
-This repository powers my personal portfolio website: [theaditraut.github.io](https://theaditraut.github.io/).
+This repository powers my personal portfolio website: [theaditraut.github.io](https://theaditraut.github.io/). (Interactive Demos Included)
 
 I am an M.S. Robotics and Autonomous Systems (AI) student at Arizona State University with experience spanning NVIDIA Omniverse, robotics simulation, software development, and technical project coordination. I enjoy building practical systems that connect simulation, computer vision, and autonomous operation.
 
