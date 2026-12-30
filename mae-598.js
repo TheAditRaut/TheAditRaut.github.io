@@ -2,7 +2,7 @@
 {
 const $ = id => document.getElementById(id);
 const X = x => (x + 1.6) * 300, Y = y => (1 - y) * 300;
-const SEED = 3, COLOR = ['var(--stage-a)', 'var(--stage-b)'];
+const SEED = 3, COLOR = ['var(--maroon)', 'var(--blue)'];
 const zone = (x, y, w, h, extra) => `<rect x="${X(x)}" y="${Y(y + h)}" width="${w * 300}" height="${h * 300}" rx="10" ${extra}/>`;
 const fill = 'fill="var(--zone)"';
 
@@ -14,7 +14,7 @@ $('arena').innerHTML = zone(-1.45, 0, .7, .85, fill) + zone(-.65, 0, 1.3, .85, f
 const LABELS = ['Baseline', 'Demand rises', 'Depot slows', 'Two robots fail'];
 $('phases').innerHTML = LABELS.map(l => `<span>${l}</span>`).join('');
 $('chart').innerHTML = [100, 200, 300].map(x => `<path d="M${x} 0V12.6" stroke="var(--rest)" style="stroke-width:1"/>`).join('')
-  + '<path id="lineB" stroke="var(--stage-b)"/><path id="lineA" stroke="var(--stage-a)"/>';
+  + '<path id="lineB" stroke="var(--blue)"/><path id="lineA" stroke="var(--maroon)"/>';
 
 let sim, bots, log, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, visible = true, running = false, last = 0, owed = 0;
 const done = () => sim.t >= 400;
@@ -32,8 +32,7 @@ const paint = () => {
   sim.robots.forEach((r, i) => {
     const g = bots[i];
     g.setAttribute('transform', `translate(${X(r.x).toFixed(1)} ${Y(r.y).toFixed(1)}) rotate(${(-r.a * 180 / Math.PI).toFixed(1)})`);
-    g.firstChild.setAttribute('fill', r.state === 'dead' ? 'none' : r.role < 0 ? 'var(--rest)' : COLOR[r.role]);
-    if (r.state === 'dead') g.firstChild.setAttribute('style', 'stroke:var(--rest);stroke-width:4');
+    g.firstChild.setAttribute('fill', r.state === 'dead' ? '#000' : r.role < 0 ? 'var(--rest)' : COLOR[r.role]);
     g.lastChild.setAttribute('visibility', r.carry ? 'visible' : 'hidden');
   });
   $('stock').innerHTML = stack(sim.q[0], 16, Y(0) - 20, -20) + stack(sim.q[1], X(.65) - 26, Y(0) - 26, -1) + stack(sim.delivered, X(1.45) + 6, Y(-.85) - 20, 1);
@@ -76,8 +75,8 @@ const explore = () => {
   $('curve').innerHTML = `<path d="M46 18V168H454M46 93H454M46 18H454" fill="none" stroke="var(--soft)" opacity=".4"/>
     <text x="38" y="24" text-anchor="end">1</text><text x="38" y="173" text-anchor="end">0</text>
     <text x="454" y="196" text-anchor="end">Packages per robot, x${x > 6 ? ' (6 or more)' : ''}</text>
-    <path d="${d}" fill="none" stroke="var(--stage-a)" stroke-width="5"/>
-    <path d="M${PX(at)} 168V${PY(p)}" stroke="var(--stage-b)" stroke-width="3"/><circle cx="${PX(at)}" cy="${PY(p)}" r="10" fill="var(--stage-b)"/>`;
+    <path d="${d}" fill="none" stroke="var(--maroon)" stroke-width="5"/>
+    <path d="M${PX(at)} 168V${PY(p)}" stroke="var(--blue)" stroke-width="3"/><circle cx="${PX(at)}" cy="${PY(p)}" r="10" fill="var(--blue)"/>`;
 };
 for (const id of ['sq', 'sn', 'st']) $(id).oninput = explore;
 explore();

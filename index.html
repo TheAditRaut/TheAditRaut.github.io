@@ -10,33 +10,36 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://theaditraut.github.io/">
 <link rel="canonical" href="https://theaditraut.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f0c14b'/%3E%3Cpath d='M8 27V16l9-8 7 7v5' fill='none' stroke='%23141414' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238c1d40'/%3E%3Cpath d='M8 27V16l9-8 7 7v5' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#work">Skip to content</a>
-
-<header class="hero" id="top">
-  <nav aria-label="Main">
-    <a class="name" href="#top">Adit Raut</a>
-    <div>
-      <a href="#work">Work</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </nav>
-  <div class="intro">
-    <h1>Adit Avanish Raut</h1>
-    <p>I build digital twins, robot simulations and automation systems, and I’m studying for an M.S. in Robotics and Autonomous Systems (AI) at Arizona State University.</p>
-    <p class="actions">
-      <a class="btn" href="#work">See my work</a>
-      <a class="btn line" href="mailto:aditraut5@gmail.com">Email me</a>
-    </p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="rail" id="top">
+  <div>
+    <h1><a href="#top">Adit Avanish Raut</a></h1>
+    <p class="role">M.S. student in Robotics and Autonomous Systems (AI) at Arizona State University</p>
   </div>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#publication">Publication</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="reach">
+    <a class="btn" href="mailto:aditraut5@gmail.com">Email me</a>
+    <p><a href="https://www.linkedin.com/in/aditraut">LinkedIn</a><a href="https://github.com/TheAditRaut">GitHub</a></p>
+  </div>
+</header>
+
+<main id="main">
+<section class="open">
+  <p class="lead">I build digital twins, robot simulations and automation systems.</p>
   <div class="stage">
     <svg id="scene" viewBox="0 0 1440 720" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Animated robot arm picking coloured boxes off a conveyor and stacking them by colour on a mobile robot"></svg>
     <div class="panel">
@@ -44,12 +47,16 @@
       <button id="toggle" type="button">Pause</button>
     </div>
   </div>
-</header>
+</section>
 
-<main>
-<section class="band" id="work">
+<section id="work">
   <h2>Featured work</h2>
-  <article class="project" id="palletizing">
+  <div class="tabs" role="tablist" aria-label="Projects">
+    <button type="button" role="tab" id="tab-palletizing" aria-controls="palletizing"><b>Palletizing digital twin</b><span>Generate training images</span></button>
+    <button type="button" role="tab" id="tab-amr" aria-controls="amr"><b>AMR navigation</b><span>Drive the robot</span></button>
+    <button type="button" role="tab" id="tab-swarm-project" aria-controls="swarm-project"><b>Robot swarm</b><span>Watch it run</span></button>
+  </div>
+  <article class="project" id="palletizing" role="tabpanel" aria-labelledby="tab-palletizing">
     <div class="pic"><svg id="vision" viewBox="0 0 560 400" role="img" aria-label="Three virtual cameras looking at objects on a pallet, each object outlined by a labeled box"></svg>
       <div class="tryit"><button id="shoot" type="button">New training image</button><button id="tags" class="ghost" type="button" aria-pressed="true">Labels on</button></div>
       <p id="shot" class="hint" aria-live="polite">Each image gets random objects, positions, colors and lighting. The labels come free, because the simulator knows where everything is.</p></div>
@@ -63,7 +70,7 @@
       <p class="tools">Isaac Sim, Omniverse Replicator, YOLOv4</p>
     </div>
   </article>
-  <article class="project flip" id="amr">
+  <article class="project" id="amr" role="tabpanel" aria-labelledby="tab-amr">
     <div class="pic"><svg id="lidar" viewBox="0 0 560 400" role="img" aria-label="Top view of a mobile robot scanning warehouse shelves with range sensor rays"></svg>
       <div class="tryit"><button id="send" type="button">Send it somewhere</button><button id="wipe" class="ghost" type="button">Clear scan</button></div>
       <p id="nav-status" class="hint" aria-live="polite">Pick any spot on the floor. The robot plans a route around the shelves and scans as it drives.</p></div>
@@ -74,31 +81,29 @@
       <p class="tools">Isaac Sim, ROS 2, RViz</p>
     </div>
   </article>
-  <article class="project" id="swarm-project">
-    <a class="pic" href="mae-598.html" tabindex="-1" aria-hidden="true"><svg id="swarm" viewBox="0 0 560 400" role="img" aria-label="Twelve robots carrying packages from a pickup zone to a relay hub and on to a depot"></svg></a>
+  <article class="project" id="swarm-project" role="tabpanel" aria-labelledby="tab-swarm-project">
+    <div class="pic"><svg id="swarm" viewBox="0 -8 960 616" role="img" aria-label="Live top view of twelve robots carrying packages from a pickup zone to a relay hub and on to a depot"></svg>
+      <div class="tryit"><button id="swarm-play" type="button">Pause</button></div>
+      <p id="swarm-status" class="hint">Pink robots carry packages to the relay hub, and blue robots take them on to the depot. Each robot picks its own next job.</p></div>
     <div>
       <h3>A robot swarm that divides its own work</h3>
       <p>Twelve robots run a two-stage warehouse relay and choose their own tasks, adapting to demand surges, a slow depot and robot failures. It was my final project for MAE 598 at Arizona State University.</p>
-      <p>You can run a version of the controller in your browser.</p>
-      <p><a class="btn" href="mae-598.html">Explore the project</a></p>
+      <p><a class="btn solid" href="mae-598.html">Open the full simulation</a></p>
       <p class="tools">MATLAB, Georgia Tech Robotarium</p>
     </div>
   </article>
 </section>
 
-<section class="band paper cracked" id="publication">
-  <div>
-    <p>Published on IEEE Xplore</p>
-    <h2>Manipulation and Training of Robotic Arm using NVIDIA Omniverse</h2>
-  </div>
-  <div>
-    <p>Covers training and manipulation of a 6‑DOF MyCobot 280 in Isaac Sim, using RMPFlow and synthetic data.</p>
-    <a class="btn" href="https://ieeexplore.ieee.org/document/11781313">Read the paper</a>
-  </div>
+<section class="paper" id="publication">
+  <p>Published on IEEE Xplore</p>
+  <h2>Manipulation and Training of Robotic Arm using NVIDIA Omniverse</h2>
+  <div><p>Covers training and manipulation of a 6‑DOF MyCobot 280 in Isaac Sim, using RMPFlow and synthetic data.</p>
+  <a class="btn gold" href="https://ieeexplore.ieee.org/document/11781313">Read the paper</a></div>
 </section>
 
-<section class="band" id="experience">
+<section id="experience">
   <h2>Experience</h2>
+  <div class="jobs">
   <article class="job" id="tcs">
     <p>Sep 2025 – Jun 2026 <span>Pune, India</span></p>
     <div><h3>Systems Engineer</h3><p class="org">Tata Consultancy Services</p>
@@ -118,20 +123,23 @@
     <div><h3>Research and Development Intern</h3><p class="org">Forbes Marshall</p>
     <p>Developed a mechanical proof of concept for measuring steam dryness fraction by integrating volumetric and pressure sensors.</p></div>
   </article>
+  </div>
 </section>
 
-<section class="band tint" id="skills">
+<section id="skills">
   <h2>Skills</h2>
-  <div class="cols">
+  <div class="lookup">
+  <div class="groups">
     <div><h3>Simulation</h3><ul class="skills"><li><button type="button" data-skill="isaac">NVIDIA Isaac Sim</button></li><li>NVIDIA Omniverse</li><li><button type="button" data-skill="replicator">Omniverse Replicator</button></li><li>Gazebo</li><li><button type="button" data-skill="matlab">MATLAB/Simulink</button></li></ul></div>
     <div><h3>Robotics</h3><ul class="skills"><li><button type="button" data-skill="ros">ROS 2</button></li><li><button type="button" data-skill="nav">Autonomous navigation</button></li><li><button type="button" data-skill="planning">Motion planning</button></li><li><button type="button" data-skill="sensors">Sensor integration</button></li><li><button type="button" data-skill="vision">Computer vision</button></li><li><button type="button" data-skill="replicator2">Synthetic data</button></li></ul></div>
     <div><h3>Software</h3><ul class="skills"><li>Python</li><li>C</li><li>C++</li><li><button type="button" data-skill="net">.NET</button></li><li>SQL</li><li>Linux</li><li>Windows</li></ul></div>
     <div><h3>Working with teams</h3><ul class="skills"><li><button type="button" data-skill="docs">Technical documentation</button></li><li><button type="button" data-skill="coord">Cross-functional coordination</button></li><li>Project organization</li></ul></div>
   </div>
-  <div class="proof" id="proof" aria-live="polite"><p>Pick an underlined skill to see where I used it.</p></div>
+  <div class="proof" id="proof" aria-live="polite"></div>
+  </div>
 </section>
 
-<section class="band split">
+<section id="education" class="duo">
   <div>
     <h2>Education</h2>
     <h3>Arizona State University</h3>
@@ -141,25 +149,22 @@
   </div>
   <div>
     <h2>Leadership</h2>
-    <h3 id="revels">Core Member, Revels 2024</h3>
-    <p>Led a 20-member team for MIT Manipal’s flagship festival, managing public relations, social media and cross-department coordination.</p>
+    <div id="revels"><h3>Core Member, Revels 2024</h3>
+    <p>Led a 20-member team for MIT Manipal’s flagship festival, managing public relations, social media and cross-department coordination.</p></div>
     <h3>E-Powertrain Member, MotoManipal</h3>
     <p>Designed low-voltage circuitry for electric motorbikes, connecting headlight arrays to the ECU and BMS.</p>
   </div>
 </section>
-</main>
 
-<footer class="band cracked" id="contact">
+<footer id="contact">
   <h2>Get in touch</h2>
   <a class="mail" href="mailto:aditraut5@gmail.com">aditraut5@gmail.com</a>
-  <p class="foot">
-    <a href="https://www.linkedin.com/in/aditraut">LinkedIn</a>
-    <a href="https://github.com/TheAditRaut">GitHub</a>
-    <span>U.S. citizen authorized to work in the United States</span>
-  </p>
+  <p class="foot"><a href="https://www.linkedin.com/in/aditraut">LinkedIn</a><a href="https://github.com/TheAditRaut">GitHub</a><span>U.S. citizen authorized to work in the United States</span></p>
 </footer>
-<script src="seams.js"></script>
+</main>
+<script src="site.js"></script>
 <script src="scene.js"></script>
+<script src="relay-sim.js"></script>
 <script src="explore.js"></script>
 </body>
 </html>

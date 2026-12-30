@@ -9,28 +9,36 @@ const rect = (x, y, w, h, fill, extra = '') => `<rect x="${x}" y="${y}" width="$
 const BASE = {x: 1050, y: 470}, L1 = 195, L2 = 185, TOOL = 62;
 const W = 62, H = 54, GAP = 112, PICK_X = 815, BELT = 560, DECK = 588;
 const SLOTS = [1196, 1272, 1348], CARRY = 300;
-const COLORS = ['prime', 'second', 'pale'];
+const COLORS = ['maroon', 'blue', 'pale'];
 
 const box = c => rect(-W / 2, 0, W, H, COLORS[c], 'rx="3"')
   + rect(W / 2 - 14, 0, 14, H, COLORS[c] + '-d', 'rx="3"')
   + rect(-9, 0, 13, 17, c === 2 ? 'pale-d' : 'pale', 'opacity=".75"');
 
+let rack = '';
+for (let i = 0; i < 6; i++) {
+  const x = 690 + i * 150;
+  rack += rect(x, 150, 9, 490, 'mid');
+  for (let s = 0; s < 4; s++) {
+    const y = 262 + s * 116, h = 44 + (i * 7 + s * 5) % 4 * 9;
+    rack += rect(x, y, 150, 9, 'mid');
+    if ((i + s * 2) % 4) rack += rect(x + 24, y - h, 50, h, 'far') + rect(x + 82, y - h + 14, 46, h - 14, 'far');
+  }
+}
 let rollers = '';
 for (let x = 14; x < 880; x += 34) rollers += `<circle cx="${x}" cy="574" r="9" fill="var(--pale-d)"/>`;
 
-// The wall behind the robot: a repaired break running out from one point.
-$('scene').innerHTML = Kintsugi.veins(11, [[1190, 190, 176, 400, 5], [1190, 190, 122, 520, 6], [1190, 190, 48, 460, 6.5], [1190, 190, 4, 300, 5], [1190, 190, 82, 420, 4]])
+$('scene').innerHTML = rack
   + rect(0, 640, 1440, 80, 'floor')
-  + `<rect y="638" width="1440" height="5" fill="${Kintsugi.gold}"/>`
+  + rect(0, 640, 1440, 6, 'mid')
   + [90, 330, 570, 810].map(x => rect(x, 588, 14, 56, 'steel')).join('')
   + rect(0, BELT, 884, 28, 'steel', 'rx="14"') + rollers
   + `<g id="queue"></g>
   <g id="cart">${rect(1152, 604, 240, 28, 'pale', 'rx="8"')}${rect(1152, 620, 240, 12, 'pale-d', 'rx="6"')}
-    ${rect(1158, DECK, 228, 10, 'steel', 'rx="2"')}${rect(1190, 598, 164, 6, 'steel')}${rect(1164, 611, 30, 5, 'second', 'rx="2"')}
+    ${rect(1158, DECK, 228, 10, 'steel', 'rx="2"')}${rect(1190, 598, 164, 6, 'steel')}${rect(1164, 611, 30, 5, 'blue', 'rx="2"')}
     <circle cx="1190" cy="632" r="12" fill="var(--steel)"/><circle cx="1354" cy="632" r="12" fill="var(--steel)"/><g id="stack"></g></g>
   <path d="M990 642l16-64h88l16 64z" fill="var(--steel)"/>
-  ${rect(1012, 500, 76, 80, 'arm', 'rx="8"')}${rect(1062, 500, 26, 80, 'arm-d', 'rx="8"')}
-  <path d="M1012 556l16-9 9 12 17-14 8 9 26-13M1037 559l-4 21" fill="none" stroke="${Kintsugi.gold}" stroke-width="3" stroke-linejoin="round"/>
+  ${rect(1012, 500, 76, 80, 'pale', 'rx="8"')}${rect(1062, 500, 26, 80, 'pale-d', 'rx="8"')}
   <g id="arm" stroke-linecap="round"></g><g id="held"></g>
   <circle id="grip" r="62" fill="transparent"/>`;
 
@@ -85,23 +93,17 @@ const project = (r, h, yaw) => [BASE.x + r * Math.cos(yaw), BASE.y - h + Math.ma
 const paint = () => {
   const s = solve(pose), f = n => n.toFixed(1);
   const [ex, ey] = project(s.er, s.eh, pose.yaw), [wx, wy] = project(s.wr, s.wh, pose.yaw);
-  // Repaired cracks that travel with each arm link: [distance along, offset across].
-  const mend = (x1, y1, x2, y2, w) => {
-    const at = ([u, v]) => `${f(x1 + (x2 - x1) * u - (y2 - y1) / 190 * v * w)} ${f(y1 + (y2 - y1) * u + (x2 - x1) / 190 * v * w)}`;
-    const line = pts => 'M' + pts.map(at).join('L');
-    return `<path d="${line([[.3, -.46], [.36, -.18], [.33, .02], [.42, .2], [.4, .42]])}${line([[.36, -.18], [.5, -.08], [.58, -.24], [.7, -.12]])}" fill="none" stroke="${Kintsugi.gold}" stroke-width="3" stroke-linejoin="round"/>`;
-  };
   const link = (x1, y1, x2, y2, w) => {
     const l = `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}"`;
-    return `${l} stroke="var(--arm-d)" stroke-width="${w}"/>`
-      + `<line x1="${f(x1 - 4)}" y1="${f(y1 - 4)}" x2="${f(x2 - 4)}" y2="${f(y2 - 4)}" stroke="var(--arm)" stroke-width="${w - 9}"/>` + mend(x1, y1, x2, y2, w);
+    return `${l} stroke="var(--pale-d)" stroke-width="${w}"/>`
+      + `<line x1="${f(x1 - 4)}" y1="${f(y1 - 4)}" x2="${f(x2 - 4)}" y2="${f(y2 - 4)}" stroke="var(--pale)" stroke-width="${w - 9}"/>`;
   };
-  const joint = (x, y, r) => `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="var(--joint)"/><circle cx="${f(x)}" cy="${f(y)}" r="${r * .45}" fill="var(--arm)"/>`;
-  armEl.innerHTML = rect(BASE.x - 30, 462, 60, 44, 'arm-d')
+  const joint = (x, y, r) => `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="var(--maroon)"/><circle cx="${f(x)}" cy="${f(y)}" r="${r * .45}" fill="var(--pale)"/>`;
+  armEl.innerHTML = rect(BASE.x - 30, 462, 60, 44, 'pale-d')
     + link(BASE.x, BASE.y, ex, ey, 52) + joint(BASE.x, BASE.y, 33)
     + link(ex, ey, wx, wy, 40) + joint(ex, ey, 27)
     + `<g transform="translate(${f(wx)} ${f(wy)})">${rect(-11, 0, 22, TOOL - 16, 'steel')}${rect(-25, TOOL - 20, 50, 11, 'steel', 'rx="3"')}`
-    + `${rect(-21, TOOL - 9, 13, 9, 'second', 'rx="2"')}${rect(8, TOOL - 9, 13, 9, 'second', 'rx="2"')}</g>` + joint(wx, wy, 20);
+    + `${rect(-21, TOOL - 9, 13, 9, 'blue', 'rx="2"')}${rect(8, TOOL - 9, 13, 9, 'blue', 'rx="2"')}</g>` + joint(wx, wy, 20);
   heldEl.setAttribute('transform', `translate(${f(wx)} ${f(wy + TOOL)})`);
   gripEl.setAttribute('cx', f(wx)); gripEl.setAttribute('cy', f(wy + 40));
   queueEl.setAttribute('transform', `translate(${f(-shift)} 0)`);
@@ -158,16 +160,4 @@ seen.observe($('scene'));
 // Open mid-shift, with part of the first load already stacked.
 for (let i = 0; i < 4; i++) { stacks[queue.shift()]++; queue.push(draw()); }
 paintQueue(); paintStack(); label(); enter(0); paint();
-
-/* ---------- Project 3: relay swarm ---------- */
-const bot = (x, y, a, c, load) => `<g transform="translate(${x} ${y}) rotate(${a})"><circle r="19" fill="var(--${c})"/><path d="M9-8L18 0 9 8z" fill="var(--tint)"/>${load ? '<rect x="-11" y="-10" width="20" height="20" rx="2" fill="var(--pkg)" stroke="var(--tint)" stroke-width="2"/>' : ''}</g>`;
-const crates = (x, y, n) => Array.from({length: n}, (_, i) => `<rect x="${x + i % 3 * 23}" y="${y - Math.floor(i / 3) * 23}" width="20" height="20" rx="2" fill="var(--pkg)"/>`).join('');
-$('swarm').innerHTML = `<rect width="560" height="400" fill="var(--tint)"/>
-  <g fill="var(--zone)"><rect x="24" y="52" width="132" height="150" rx="10"/><rect x="206" y="52" width="172" height="150" rx="10"/><rect x="404" y="218" width="132" height="150" rx="10"/></g>
-  <g fill="none" stroke-width="4" stroke-dasharray="3 11" stroke-linecap="round"><path d="M104 92C160 62 190 66 258 92" stroke="var(--stage-a)"/><path d="M330 150C392 156 440 190 462 268" stroke="var(--stage-b)"/></g>
-  <g font-size="21" font-weight="600" fill="var(--ink)"><text x="24" y="38">Pickup</text><text x="206" y="38">Relay hub</text><text x="536" y="204" text-anchor="end">Depot</text></g>
-  ${crates(40, 168, 5)}${crates(222, 168, 4)}${crates(448, 334, 8)}
-  ${bot(66, 92, 0, 'stage-a', 0)}${bot(120, 86, -20, 'stage-a', 1)}${bot(186, 72, 4, 'stage-a', 1)}${bot(258, 92, 24, 'stage-a', 1)}${bot(180, 236, 200, 'stage-a', 0)}
-  ${bot(330, 150, 4, 'stage-b', 1)}${bot(340, 96, 90, 'stage-b', 0)}${bot(404, 170, 32, 'stage-b', 1)}${bot(462, 262, 76, 'stage-b', 1)}${bot(368, 268, 205, 'stage-b', 0)}
-  ${bot(120, 328, -90, 'rest', 0)}${bot(186, 328, -90, 'rest', 0)}`;
 }

@@ -10,7 +10,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://theaditraut.github.io/mae-598.html">
 <link rel="canonical" href="https://theaditraut.github.io/mae-598.html">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f0c14b'/%3E%3Cpath d='M8 27V16l9-8 7 7v5' fill='none' stroke='%23141414' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238c1d40'/%3E%3Cpath d='M8 27V16l9-8 7 7v5' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
@@ -18,45 +18,58 @@
 <link rel="stylesheet" href="mae-598.css">
 </head>
 <body>
-<a class="skip" href="#rule">Skip to content</a>
-<header class="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="rail" id="top">
+  <div>
+    <p class="who"><a href="index.html">Adit Avanish Raut</a></p>
+    <p class="role">M.S. student in Robotics and Autonomous Systems (AI) at Arizona State University</p>
+  </div>
   <nav aria-label="Main">
-    <a class="name" href="index.html">Adit Raut</a>
-    <div><a href="index.html#work">All work</a><a href="index.html#contact">Contact</a></div>
+    <a href="index.html#work">All work</a>
+    <a href="#sim">Simulation</a>
+    <a href="#rule">The rule</a>
+    <a href="#test">The test</a>
+    <a href="#results">Results</a>
+    <a href="#controller">Controller</a>
+    <a href="#next">Next steps</a>
   </nav>
-  <div class="lead">
-    <div class="about">
-      <h1>A robot swarm that divides its own work</h1>
-      <p>Twelve robots move packages through a two-stage warehouse relay. No central controller assigns the tasks: after each delivery, a robot decides for itself which stage needs it more.</p>
-      <p class="actions">
-        <a class="btn" href="https://youtu.be/ILIz_-yTmIk">Watch the video</a>
-        <a class="btn line" href="https://github.com/TheAditRaut/MAE-598-Final-Project-">View the code</a>
-      </p>
-      <p class="course">Final project for MAE 598 at Arizona State University, taught by Prof. Spring Berman. Built in MATLAB on the Georgia Tech Robotarium simulator.</p>
-    </div>
-    <div class="demo">
-      <svg id="arena" viewBox="0 -8 960 616" role="img" aria-label="Top view of twelve robots carrying packages from the pickup zone to the relay hub, and from the relay hub to the depot"></svg>
+  <div class="reach">
+    <a class="btn" href="mailto:aditraut5@gmail.com">Email me</a>
+    <p><a href="https://www.linkedin.com/in/aditraut">LinkedIn</a><a href="https://github.com/TheAditRaut">GitHub</a></p>
+  </div>
+</header>
+
+<main id="main">
+<section class="open" id="sim">
+  <h1>A robot swarm that divides its own work</h1>
+  <div class="intro">
+    <p>Twelve robots move packages through a two-stage warehouse relay. No central controller assigns the tasks: after each delivery, a robot decides for itself which stage needs it more.</p>
+    <div><p class="course">Final project for MAE 598 at Arizona State University, taught by Prof. Spring Berman. Built in MATLAB on the Georgia Tech Robotarium simulator.</p>
+    <p class="actions"><a class="btn" href="https://youtu.be/ILIz_-yTmIk">Watch the video</a><a class="btn ghost" href="https://github.com/TheAditRaut/MAE-598-Final-Project-">View the code</a></p></div>
+  </div>
+  <div class="demo">
+    <div><svg id="arena" viewBox="0 -8 960 616" role="img" aria-label="Top view of twelve robots carrying packages from the pickup zone to the relay hub, and from the relay hub to the depot"></svg></div>
+    <div class="side">
       <div class="counts">
         <div><b id="nA">0</b><span><i class="a"></i>Pickup to relay</span></div>
         <div><b id="nB">0</b><span><i class="b"></i>Relay to depot</span></div>
         <div><b id="nI">12</b><span><i class="i"></i>Resting</span></div>
         <div><b id="nD">0</b><span><i class="p"></i>Delivered</span></div>
       </div>
-      <div class="phases" id="phases"></div>
-      <svg id="chart" viewBox="0 0 400 12.6" preserveAspectRatio="none" role="img" aria-label="Number of robots on each stage over the 400 second run"></svg>
       <div class="controls">
         <button id="play" type="button">Pause</button>
         <button id="again" type="button">Restart</button>
         <label>Strategy <select id="mode"><option value="threshold">Response threshold</option><option value="static">Fixed 50/50 split</option><option value="greedy">Longest queue first</option></select></label>
         <label>Speed <select id="speed"><option>1×</option><option selected>5×</option><option>15×</option></select></label>
       </div>
-      <p class="note">A browser version of the MATLAB controller. Robot motion is simplified and package arrivals differ, so its totals won’t match the Robotarium run reported below.</p>
     </div>
   </div>
-</header>
+  <div class="phases" id="phases"></div>
+  <svg id="chart" viewBox="0 0 400 12.6" preserveAspectRatio="none" role="img" aria-label="Number of robots on each stage over the 400 second run"></svg>
+  <p class="note">A browser version of the MATLAB controller. Robot motion is simplified and package arrivals differ, so its totals won’t match the Robotarium run reported below.</p>
+</section>
 
-<main>
-<section class="band rule" id="rule">
+<section class="rule" id="rule">
   <div>
     <h2>One rule, borrowed from ants</h2>
     <p>Each robot looks at how many packages are waiting at a stage and how many robots already serve it. The more work there is per robot, the likelier it is to join.</p>
@@ -72,7 +85,7 @@
   </div>
 </section>
 
-<section class="band tint">
+<section id="test">
   <h2>Four phases designed to upset the balance</h2>
   <div class="scroll"><table>
     <thead><tr><th>Time</th><th>What changes</th><th>Packages per second</th><th>Depot unloading</th></tr></thead>
@@ -90,14 +103,14 @@
   </div>
 </section>
 
-<section class="band">
+<section id="results">
   <h2>What the Robotarium run showed</h2>
   <div class="figures">
     <div><b>18</b><p>packages delivered in one 400-second run</p></div>
     <div><b>0–6</b><p>packages waiting in either queue, as read from the plots</p></div>
     <div><b>7 to 1</b><p>robots on the depot stage against the pickup stage at the end, with two robots out of service</p></div>
   </div>
-  <div class="split">
+  <div class="duo">
     <div>
       <h3>Robots followed the work</h3>
       <p>The depot stage emptied when the relay queue ran dry, and drew more robots once unloading slowed. After the two failures, the remaining robots kept redistributing.</p>
@@ -109,7 +122,7 @@
   </div>
 </section>
 
-<section class="band contrast cracked">
+<section class="paper wide" id="controller">
   <h2>Inside the controller</h2>
   <div class="cols three">
     <div><h3>Navigation</h3><p>A potential field pulls each robot to its assigned slot at up to 0.10 m/s. A Lyapunov analysis shows it converges to a fixed target, before the safety layer changes any commands.</p></div>
@@ -118,7 +131,7 @@
   </div>
 </section>
 
-<section class="band">
+<section id="next">
   <h2>Next steps</h2>
   <ul class="next">
     <li>Compare all three strategies using the same random seeds.</li>
@@ -128,14 +141,14 @@
   </ul>
   <a class="more" href="https://github.com/TheAditRaut/MAE-598-Final-Project-"><span><strong>Full write-up and MATLAB source</strong> Includes the derivations, setup steps and references</span><span class="go">View on GitHub</span></a>
 </section>
-</main>
 
-<footer class="band cracked">
+<footer>
   <h2>Get in touch</h2>
   <a class="mail" href="mailto:aditraut5@gmail.com">aditraut5@gmail.com</a>
   <p class="foot"><a href="https://www.linkedin.com/in/aditraut">LinkedIn</a><a href="https://github.com/TheAditRaut">GitHub</a><a href="index.html">Back to portfolio</a></p>
 </footer>
-<script src="seams.js"></script>
+</main>
+<script src="site.js"></script>
 <script src="relay-sim.js"></script>
 <script src="mae-598.js"></script>
 </body>
