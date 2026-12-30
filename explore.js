@@ -7,7 +7,7 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 
 /* ---------- Synthetic image generator (domain randomization) ---------- */
 const PAINT = [['yellow', '#ffc429'], ['white', '#fff'], ['pink', '#e8577f'], ['maroon', '#7a1538'], ['orange', '#f07f34']];
-const ROOMS = [['bright', '#1f5fd0', '#15459c', .2], ['dim', '#15346e', '#0e2450', .1], ['cool', '#237f90', '#185c69', .22]];
+const ROOMS = [['bright', '#4a4345', '#2f2a2c', .24], ['dim', '#231f20', '#161314', .1], ['warm', '#5a4436', '#3a2b22', .22]];
 const SHAPES = {
   Cube: (x, w, h, c) => `<rect x="${x}" y="${324 - h}" width="${w}" height="${h}" fill="${c}"/><rect x="${x + w * .76}" y="${324 - h}" width="${w * .24}" height="${h}" opacity=".2"/>`,
   Cylinder: (x, w, h, c) => {

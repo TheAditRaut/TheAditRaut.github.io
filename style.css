@@ -7,10 +7,10 @@
   --title:"Barlow Semi Condensed",Barlow,"Arial Narrow",sans-serif;
   --gap:clamp(20px,4vw,60px);
   /* Demos keep their own mix of colours. */
-  --hero:#ffc429; --far:#26409a; --mid:#eba100; --floor:#132a63;
+  --hero:#ffc429; --far:#3d3739; --mid:#eba100; --floor:#2b2628;
   --maroon:#e0487c; --maroon-d:#ac2c59; --blue:#3f83f0; --blue-d:#2a62bf;
-  --pale:#fff; --pale-d:#dcd6da; --steel:#35101d;
-  --ground:#1b2347; --zone:#2e3a72; --pkg:#ffc627; --rest:#8e94b3;
+  --pale:#fff; --pale-d:#dcd6da; --steel:#65595d;
+  --ground:#1f1b1c; --zone:#3a3336; --pkg:#ffc627; --rest:#9c9395;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -45,7 +45,7 @@ a{color:inherit;text-underline-offset:5px;text-decoration-color:var(--asu-gold);
 main>*{padding:clamp(44px,5.5vw,84px) var(--gap) 0}
 .open{padding-top:clamp(28px,3.4vw,48px)}
 .lead{font-size:clamp(30px,3.7vw,52px);line-height:1.1;max-width:21em;margin-bottom:clamp(20px,2.6vw,36px)}
-.stage{position:relative;border-radius:12px;overflow:hidden;background:#1b3482}
+.stage{position:relative;border-radius:12px;overflow:hidden;background:#1f1b1c}
 #scene{display:block;width:100%;height:clamp(300px,min(56vh,88vw),600px)}
 #grip{cursor:grab;touch-action:none}
 #grip:active{cursor:grabbing}
